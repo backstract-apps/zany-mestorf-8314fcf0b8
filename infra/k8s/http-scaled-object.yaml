@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: zany-mestorf-8314fcf0b8-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-06fb83-coll-9bb4ab09032741408686529c36aa46c7/ # e.g. /infallible-naveen-... zany-mestorf-8314fcf0b8/
+  scaleTargetRef:
+    name: zany-mestorf-8314fcf0b8-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: zany-mestorf-8314fcf0b8-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
